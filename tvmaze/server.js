@@ -58,14 +58,25 @@ async function buildDeck(n, kind) {
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
 const json = (res, code, body) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(body)); };
-const body = async (req) => { let b = ''; for await (const c of req) b += c; return b ? JSON.parse(b) : {}; };
+const body = async (req) => {
+  let b = '';
+  for await (const c of req) b += c;
+  if (!b) return {};
+  try { return JSON.parse(b); }
+  catch {
+    throw Object.assign(new SyntaxError('malformed JSON'), { status: 400 });
+  }
+};
 
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
     if (url.pathname === '/api/deck') {
       const kind = url.searchParams.get('kind') || undefined;
-      return json(res, 200, await buildDeck(Math.min(+url.searchParams.get('n') || 10, 30), kind));
+      const rawN = url.searchParams.get('n');
+      const n = rawN === null ? 10 : Number(rawN);
+      if (!Number.isInteger(n) || n < 1) return json(res, 400, { error: 'bad request' });
+      return json(res, 200, await buildDeck(Math.min(n, 30), kind));
     }
     if (url.pathname === '/api/config') return json(res, 200, { hasMovies: false });
     if (url.pathname === '/api/swipe' && req.method === 'POST') {
@@ -96,6 +107,7 @@ createServer(async (req, res) => {
     res.writeHead(200, { 'content-type': MIME[extname(path)] || 'application/octet-stream' });
     res.end(data);
   } catch (e) {
+    if (e.status === 400) return json(res, 400, { error: 'bad request' });
     if (e.code === 'ENOENT') { res.writeHead(404); return res.end('Not found'); }
     console.error(e);
     json(res, 500, { error: e.message });

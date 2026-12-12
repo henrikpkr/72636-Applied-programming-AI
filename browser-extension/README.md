@@ -59,7 +59,7 @@ When `newtab.html` is opened outside the extension (for example during developme
 
 ## Setup
 
-Requirements: Node.js 18+ and Google Chrome (or another Chromium browser).
+Requirements: Node.js 20.19+ or 22.12+ and Google Chrome (or another Chromium browser).
 
 ```bash
 cd browser-extension
