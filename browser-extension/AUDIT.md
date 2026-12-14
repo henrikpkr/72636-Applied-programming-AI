@@ -47,9 +47,9 @@ Audit performed with Claude Code (Anthropic) using the course audit prompt, from
 | README has all 7 required sections | Yes |
 | New tab page loads, and dropping an `.html` file gives correct Markdown | Yes (tested in headless Chrome, see screenshot) |
 
-## Round 3 (final state, 12 December 2026)
+## Round 3 (final state, 12 to 14 December 2026)
 
-Run on the final tree after the last commit (`7b63635`). Read-only checks. The extension was not rebuilt or loaded.
+Run on the final tree, after commit `7b63635`. Read-only checks. The extension was not rebuilt or loaded.
 
 | Check | Result |
 | --- | --- |

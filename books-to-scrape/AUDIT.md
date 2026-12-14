@@ -49,9 +49,9 @@ Audit performed with Claude Code (Anthropic) using the course audit prompt, from
 | Dashboard runs against the database (`next dev`) | OK, see screenshot |
 | README has all 7 required sections | Yes |
 
-## Round 3 (final state, 12 December 2026)
+## Round 3 (final state, 12 to 14 December 2026)
 
-Run on the final tree after the last commit (`7b63635`) and the documentation fixes below. Read-only checks. The scraper and dashboard were not run.
+Run on the final tree, after commit `7b63635` and the fixes listed below. Read-only checks. The scraper and dashboard were not run.
 
 | Check | Result |
 | --- | --- |
@@ -60,7 +60,8 @@ Run on the final tree after the last commit (`7b63635`) and the documentation fi
 | Secret patterns in the tracked tree and in history | None found. The only match is the text `sb_secret_` inside this file |
 | Tracked `.env*` files | Only `.env.example` and `dashboard/.env.local.example` |
 | `.env`, `dashboard/.env.local`, `.venv/` ignored | Yes |
-| Database content | Still 826 of about 1000 books. **Not fixed:** it needs a full scraper run by the owner (see below) |
+| Running the scraper against a fresh Supabase project failed with `permission denied for table books` (Postgres 42501): `schema.sql` created the table but granted no privileges to the API roles, which newer Supabase projects no longer do automatically | **Fixed.** Added `GRANT` statements to `schema.sql` (read for `anon`/`authenticated`, write for `service_role`; RLS still applies) |
+| Database content | Was 826 of about 1000 books. **Fixed:** after the grant fix a full scraper run completed, and the refreshed `docs/screenshot-dashboard.png` (14 December 2026) shows 1000 books |
 
 ## Remaining limitations / not verified
 

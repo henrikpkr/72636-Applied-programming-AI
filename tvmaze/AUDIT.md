@@ -46,9 +46,9 @@ Audit performed with Claude Code (Anthropic) using the course audit prompt, from
 | App starts, `GET /api/deck` returns TVmaze shows, UI renders | OK, see screenshot |
 | README has all 7 required sections | Yes |
 
-## Round 3 (final state, 12 December 2026)
+## Round 3 (final state, 12 to 14 December 2026)
 
-Run on the final tree after the last commit (`7b63635`) and the documentation fixes below. Read-only checks, plus a syntax check.
+Run on the final tree, after commit `7b63635` and the fixes listed below. Read-only checks, plus a syntax check.
 
 | Check | Result |
 | --- | --- |
