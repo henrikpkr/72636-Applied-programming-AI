@@ -48,11 +48,11 @@ Audit performed with Claude Code (Anthropic) using the course audit prompt, from
 
 ## Round 3 (final state, 12 to 14 December 2026)
 
-Run on the final tree, after commit `013608c` and the fixes listed below. Read-only checks, plus a syntax check.
+Run on the final tree as of 14 December 2026 (after the changes of 12 December) and the fixes listed below. Read-only checks, plus a syntax check.
 
 | Check | Result |
 | --- | --- |
-| Changes since round 2 (`013608c`): `POST`/`GET` input validation (`400` on malformed JSON or an invalid `n`) and the Node engine note | Reviewed. The README API table now documents the `400` for `n` |
+| Changes since round 2 (12 December 2026): `POST`/`GET` input validation (`400` on malformed JSON or an invalid `n`) and the Node engine note | Reviewed. The README API table now documents the `400` for `n` |
 | Leftovers from another TV provider in `providers.js` (an `api_key` redaction regex and an unused `pick` export) | **Fixed.** Both removed. No other file used them |
 | README title said "tv-place" and the Learning section said "movie-swiping" | **Fixed.** Title now names the project and TVmaze. Learning says TV-show swiping |
 | `node --check server.js providers.js` | OK |
