@@ -51,7 +51,7 @@ Audit performed with Claude Code (Anthropic) using the course audit prompt, from
 
 ## Round 3 (final state, 12 to 14 December 2026)
 
-Run on the final tree, after commit `7b63635` and the fixes listed below. Read-only checks. The scraper and dashboard were not run.
+Run on the final tree, after commit `013608c` and the fixes listed below. Read-only checks. The scraper and dashboard were not run.
 
 | Check | Result |
 | --- | --- |

@@ -49,11 +49,11 @@ Audit performed with Claude Code (Anthropic) using the course audit prompt, from
 
 ## Round 3 (final state, 12 to 14 December 2026)
 
-Run on the final tree, after commit `7b63635`. Read-only checks. The extension was not rebuilt or loaded.
+Run on the final tree, after commit `013608c`. Read-only checks. The extension was not rebuilt or loaded.
 
 | Check | Result |
 | --- | --- |
-| Changes since round 2 (`7b63635`): Node `engines` field in `package.json` and the matching README requirement (Node 20.19+ or 22.12+, as Vite requires) | Reviewed, consistent |
+| Changes since round 2 (`013608c`): Node `engines` field in `package.json` and the matching README requirement (Node 20.19+ or 22.12+, as Vite requires) | Reviewed, consistent |
 | Secret patterns in the tracked tree and in history | None found |
 | Tracked `node_modules/`, `dist/`, `.DS_Store` | None. `node_modules/` and `dist/` are ignored |
 | Manifest permissions | Only `storage`. `newtab.js` makes no network requests |
