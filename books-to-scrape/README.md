@@ -53,7 +53,9 @@ Re-running the scraper **upserts** on `upc`, so it updates existing rows instead
 
 ## Setup
 
-**Requirements:** Python 3.9+ and a free [Supabase](https://supabase.com) project.
+**Requirements:** Python 3.9+, Node.js 20.9+ and npm (for the dashboard only), and a free [Supabase](https://supabase.com) project.
+
+**Run order:** (1) install the Python dependencies, (2) run `schema.sql` in Supabase, (3) fill in `.env`, (4) `python scraper.py --limit 10` as a quick test (the log should print ten book titles, and the `books` table should then show 10 rows), (5) run the full `python scraper.py`, (6) start the dashboard (see "Dashboard" below). The dashboard shows nothing until the scraper has filled the table.
 
 ```bash
 # 1. Install dependencies
@@ -142,8 +144,8 @@ Note: books.toscrape.com has no author or publication-year data, so those statis
 Python · Next.js · Recharts · `requests` · `BeautifulSoup4` · `supabase-py` · `python-dotenv` · Supabase (PostgreSQL + Storage + PostgREST)
 
 ## Learning
-- Although the technical complexity of the project was limited relative to my existing experience (I am a business analytics student who is familiar with AI), it still produced an important learning outcome. The greatest value came from considering how freely available data can be transformed into something useful. Scraping the book data raised questions about who could benefit from the dataset, what additional value could be created through cleaning or enrichment, and whether this value could support a sustainable business model. The project therefore reinforced the importance of starting with problem discovery rather than with a technology. I learned that the ability to collect data is only the first step; the more important challenge is identifying a specific user problem, a differentiated value proposition, and a feasible way of delivering that value.
-- **Challenge: Supabase access.**A major difficulty was that the scraper appeared to run correctly, but the data did not load properly in Supabase. At first, it was unclear whether the problem was caused by the scraping logic or the database setup. I discussed it with AI and eventually had to setup a new database.  Solving the issue taught me to break the process into smaller steps, verify the scraped output before uploading it, and check the database connection and table configuration independently.
+- Since I am a business analytics student the setup of this project using claude was not a great challenge. I am familiar with scraping and I have started multiple projects where I scraped data - the last one was Amazon in my previous job. The importance of data will only increase in the future. Nevertheless this project still produced a valuable learning outcome. The greatest value was the discussion with my classmates and the professor how we can leverage free data and how to transform it into something actionable. Scraping the book data raised questions about who could benefit from the dataset, what additional value could be created through cleaning or enrichment, and whether this value could support a sustainable business model. The project therefore reinforced the importance of starting with problem discovery rather than with a technology. I learned that the ability to collect data is only the first step; the more important challenge is identifying a specific user problem, a differentiated value proposition, and a feasible way of delivering that value.
+- **Challenge: Supabase access.** A major difficulty was that the scraper appeared to run correctly, but the data did not load properly in Supabase. At first, it was unclear whether the problem was caused by the scraping logic or the database setup. To resolve the bug I turned to claude and eventually got the setup working. The problem was that the free tier pauses projects after inactivity. Solving the issue taught me to break the process into smaller steps, verify the scraped output before uploading it, and check the database connection and table configuration independently.
 
 
 ## Limitations and assistance
@@ -151,7 +153,6 @@ Python · Next.js · Recharts · `requests` · `BeautifulSoup4` · `supabase-py`
 **Limitations**
 - The site has no author or publication-year data, so the dashboard uses category, rating and price instead.
 - The scraper runs sequentially, with a 0.2 s delay per request, so a full run with images takes several minutes. That is deliberate, to stay polite to the server.
-- My Supabase database currently holds 826 of the roughly 1000 books (shown in the screenshot), because the last full run didn't finish. Running `python scraper.py` again completes it without duplicates.
 - "Default" and "Add a comment" in the genre chart are real category names on the source site, not parsing errors.
 - No automated tests. The parser depends on the site's HTML structure and would break if it changed.
 - `supabase/config.toml` is the Supabase CLI default, kept for optional local development. The project itself uses a hosted Supabase project.

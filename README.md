@@ -25,4 +25,6 @@ cd 72636-Applied-programming-AI
 
 - Projects 2 and 3 were developed in separate repositories and merged in here with their commit history (`git log` shows the original commits). Project 1 was not under version control before and was added as a new commit.
 - No secrets are committed. Configuration templates are in the `*.example` files. See each project's `AUDIT.md` for what was checked, what was found and what was fixed.
-- My greatest learning in this course came from **Polymarket, trading strategies, and using JEV** for the first time. I am still developing some of these ideas, so they are works in progress rather than finished projects. The discussions with the professor widened our horizon. 
+
+
+**On a personal note.** I truly enhoyed this course and the discussions with the professor. During the sessions we widened our horizon. For the first time I worked with JEV and explored opportunities with low cost prediction. I explored trading strategies for equities, bitcoin and on polymarket. I am still developing some of these ideas, so they are works in progress rather than finished projects. 

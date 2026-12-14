@@ -1,4 +1,4 @@
-# tv-place: TVmaze API project
+# TVmaze API: swipe-style TV show discovery (tv-place)
 
 ![Swipe screen](docs/screenshot-swipe.png)
 
@@ -75,7 +75,7 @@ Returns unseen titles, ranked for you.
 
 | Query param | Meaning |
 | --- | --- |
-| `n` | Number of titles. Defaults to 10 and is capped at 30 |
+| `n` | Number of titles. Defaults to 10 and is capped at 30. A value that is not a whole number of at least 1 returns `400 {"error": "bad request"}` |
 | `kind` | Optional filter, `series` or `movie`. Only `series` exists with TVmaze |
 
 ```
@@ -222,7 +222,7 @@ The random term keeps the deck from collapsing into a single genre. With no swip
 
 ## Learning
 
-- **Broader use of API's.** While the visible outcome of this project was a movie-swiping application, my main learning was understanding the possibilities created by APIs. Before the project, I had limited practical experience retrieving data from an external service and integrating it into an application. Working with an API showed me that a relatively simple product can access a large amount of structured data without requiring the developer to create the dataset independently. This sparked my interest in exploring what other data sources are freely available. After the project, I cloned a GitHub repository of public APIs and reviewed it for data that could form the basis of useful products. **The project therefore encouraged me to approach APIs not only as technical interfaces, but also as starting points for identifying problems and developing value-creating solutions.**
+- **Broader use of API's.** While the visible outcome of this project was a TV-show-swiping application, my main learning was understanding the possibilities created by APIs. Before the project, I had limited practical experience retrieving data from an external service and integrating it into an application. Working with an API showed me that a relatively simple product can access a large amount of structured data without requiring the developer to create the dataset independently. This sparked my interest in exploring what other data sources are freely available. After the project, I cloned a GitHub repository of public APIs and reviewed it for data that could form the basis of useful products. I also looked into the Polymarket API to run simulations how the available data can be used to make abnormal returns. Another side-effect of this project was that I applied to write my thesis on this topic. **The project therefore encouraged me to approach APIs not only as technical interfaces, but also as starting points for identifying problems and developing value-creating solutions.**
 
 - **Challenge: a secret in Git history.** An early `test.py` for a different TV API contained a hardcoded API key. Deleting the file in a later commit was not enough, because the key stayed in the history. When this project was merged into the course repository, the file was removed from every commit, and the key has to be revoked at the provider. Now I keep keys in environment variables and check `git log` before publishing. The inital repository is private and the key rotated. 
 

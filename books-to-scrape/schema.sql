@@ -21,6 +21,13 @@ drop policy if exists "Public read access" on public.books;
 create policy "Public read access" on public.books
   for select to anon, authenticated using (true);
 
+-- Table privileges for the API roles. Newer Supabase projects do not grant these automatically
+-- (without them the scraper fails with "permission denied for table books", code 42501).
+-- RLS above still applies: anon/authenticated can only read, service_role bypasses RLS to write.
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.books to anon, authenticated;
+grant select, insert, update, delete on public.books to service_role;
+
 -- Public bucket for cover images (the scraper also creates it if missing).
 insert into storage.buckets (id, name, public)
 values ('book-covers', 'book-covers', true)

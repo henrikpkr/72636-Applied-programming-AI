@@ -1,10 +1,9 @@
 // TVmaze provider (https://www.tvmaze.com/api). Public API, no key needed.
 const strip = (h) => (h || '').replace(/<[^>]+>/g, '').trim();
-const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
 async function getJSON(url, opts) {
   const r = await fetch(url, { signal: AbortSignal.timeout(10000), ...opts });
-  if (!r.ok) throw new Error(`${r.status} ${url.replace(/api_key=[^&]+/, 'api_key=…')}`);
+  if (!r.ok) throw new Error(`${r.status} ${url}`);
   return r.json();
 }
 
@@ -32,4 +31,4 @@ const tvmaze = {
   },
 };
 
-export { pick, tvmaze };
+export { tvmaze };

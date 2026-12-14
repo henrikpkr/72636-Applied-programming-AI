@@ -19,7 +19,7 @@ Audit performed with Claude Code (Anthropic) using the course audit prompt, from
 | --- | --- | --- | --- |
 | 1 | README told users to `cp .env.local.example .env.local`, but that file didn't exist | `dashboard/` | **Fixed.** Added `dashboard/.env.local.example` with placeholder values |
 | 2 | No configuration template for the scraper (the README created `.env` with a heredoc) | project root | **Fixed.** Added `.env.example` with placeholders and changed the README to `cp .env.example .env` |
-| 3 | README was missing the Learning and Limitations/assistance sections, a screenshot and an explicit data persistence section | `README.md` | **Fixed.** Added all required sections apart from learning as this is the students input and `docs/screenshot-dashboard.png` |
+| 3 | README was missing the Learning and Limitations/assistance sections, a screenshot and an explicit data persistence section | `README.md` | **Fixed.** Added the missing sections (the Learning section was left for the student to write and has since been added) and `docs/screenshot-dashboard.png` |
 
 ### Recommended improvements
 
@@ -49,8 +49,20 @@ Audit performed with Claude Code (Anthropic) using the course audit prompt, from
 | Dashboard runs against the database (`next dev`) | OK, see screenshot |
 | README has all 7 required sections | Yes |
 
+## Round 3 (final state, 12 December 2026)
+
+Run on the final tree after the last commit (`7b63635`) and the documentation fixes below. Read-only checks. The scraper and dashboard were not run.
+
+| Check | Result |
+| --- | --- |
+| README did not state the Node version for the dashboard and had no single run order | **Fixed.** Requirements now include Node.js 20.9+, and a numbered run order with the expected result of the 10-book test was added |
+| Stale audit text saying the Learning section was missing (issue 3 above) | **Fixed** |
+| Secret patterns in the tracked tree and in history | None found. The only match is the text `sb_secret_` inside this file |
+| Tracked `.env*` files | Only `.env.example` and `dashboard/.env.local.example` |
+| `.env`, `dashboard/.env.local`, `.venv/` ignored | Yes |
+| Database content | Still 826 of about 1000 books. **Not fixed:** it needs a full scraper run by the owner (see below) |
+
 ## Remaining limitations / not verified
 
-- A full scraper run was not repeated during the audit (to avoid writing to the live database). The database holds 826 of the roughly 1000 books.
 - The Supabase project's own settings (RLS state in the hosted database, bucket policies) were not inspected, only `schema.sql`.
 - Finding no issues in the automated checks does not prove the project is free of problems.

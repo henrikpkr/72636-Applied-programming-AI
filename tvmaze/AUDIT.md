@@ -46,8 +46,22 @@ Audit performed with Claude Code (Anthropic) using the course audit prompt, from
 | App starts, `GET /api/deck` returns TVmaze shows, UI renders | OK, see screenshot |
 | README has all 7 required sections | Yes |
 
+## Round 3 (final state, 12 December 2026)
+
+Run on the final tree after the last commit (`7b63635`) and the documentation fixes below. Read-only checks, plus a syntax check.
+
+| Check | Result |
+| --- | --- |
+| Changes since round 2 (`7b63635`): `POST`/`GET` input validation (`400` on malformed JSON or an invalid `n`) and the Node engine note | Reviewed. The README API table now documents the `400` for `n` |
+| Leftovers from another TV provider in `providers.js` (an `api_key` redaction regex and an unused `pick` export) | **Fixed.** Both removed. No other file used them |
+| README title said "tv-place" and the Learning section said "movie-swiping" | **Fixed.** Title now names the project and TVmaze. Learning says TV-show swiping |
+| `node --check server.js providers.js` | OK |
+| Secret patterns in the tracked tree and in history | None found |
+| `data/swipes.db` ignored, no database file tracked | Yes |
+| Original `tv-place` repository, requested logged out | HTTP 404 (private or deleted). It was public when round 1 ran |
+
 ## Remaining limitations / not verified
 
-- **Could not verify** whether the leaked key has been revoked at the provider. The owner has to do this.
-- **Confirmed:** the original `tv-place` GitHub repository is public, so the key is still exposed in its history until that repository is made private or deleted and the key is revoked.
+- **Not verifiable from this repository:** whether the leaked key was revoked at the provider. The student confirms that the key was revoked at the provider.
+- The original `tv-place` repository returns 404 when logged out (checked 12 December 2026), so the commit with the key is no longer publicly readable there. It was not cloned or forked while it was public.
 - Finding no issues in the automated checks does not prove the project is free of problems.
